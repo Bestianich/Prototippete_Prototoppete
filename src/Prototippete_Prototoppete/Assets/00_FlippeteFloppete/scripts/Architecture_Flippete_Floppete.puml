@@ -1,0 +1,83 @@
+@startuml
+
+package "Player Logic" {
+
+    class PlayerController <<(M , lightblue)>> 
+    {
+        -PlayerData _playerData
+        - Vector2 _movementInput
+        - Rigidbody _rb
+        - IInteractable _currentInteractable
+        + void Init()
+        + bool TryInteract(out IInteractable)
+        + void Interact(IInteractable)      `
+        - void Move()
+        - void Jump()    
+    }
+    
+    class PlayerData <<(S , red)>>{
+            + float PlayerSpeed { get; private set; }
+            + float JumpForce { get; private set; }
+            + float RotationSpeed { get; private set; }
+            + float InteractRange { get; private set; }
+    }
+    
+    PlayerController *-up- PlayerData
+    
+}
+
+package "World & Rotation Logic" {
+    
+    class RotableObject <<(M , lightblue)>>
+    {
+        -float: _rotationAngle
+        -float: _rotationSpeed       
+        -Transform: _rotationPivot        
+        
+        +void: RotateObject(Vector3)
+    }
+
+
+    class WorldRotationManager <<(M , lightblue)>> <<Singleton>> 
+    {
+       +delegate:  OnWorldRotate<Vector3>     
+       +void: GetRotationDirectionInput(InputAction.CallbackContext)       
+       +void: RotateWorld(Vector3)      
+    }
+    
+
+   RotableObject -> WorldRotationManager : RotateObject subscribe to OnWorldRotate
+    
+}
+
+package "Environment & Interactables" {
+
+    interface IInteractable {
+        + void OnInteract()
+        + void OnEndInteract()
+    }
+
+    class Lever <<(M , lightblue)>>{
+        - bool _isPulled
+        + Transform GrabbableTransform { get; }
+        + void OnGrab()
+        + void OnDrop()
+        + void ActivateLeverEffect()
+    }
+
+    class DoorPlatform {
+        - bool _isOpen
+        + void SlideAndTransform()
+    }
+
+    class Flag {
+        + event Action OnPlayerReachedFlag
+        - void OnTriggerEnter(Collider other)
+    }
+
+
+    Lever .up.|> IInteractable
+    PlayerController o-- IInteractable
+}
+
+@enduml
