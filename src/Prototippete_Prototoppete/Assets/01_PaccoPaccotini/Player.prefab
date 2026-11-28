@@ -141,7 +141,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -255,7 +255,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -271,6 +271,8 @@ GameObject:
   - component: {fileID: 1750629082665318887}
   - component: {fileID: 1096037121367943655}
   - component: {fileID: 5324787484444367024}
+  - component: {fileID: -6736013327813143968}
+  - component: {fileID: 422709169141408394}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -287,7 +289,7 @@ Transform:
   m_GameObject: {fileID: 6153016053807648056}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -307,6 +309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PaccoPaccotini::PaccoPaccotini.PlayerController
   _playerSpeed: 5
+  _rotationSpeed: 4
 --- !u!114 &1096037121367943655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -391,8 +394,48 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 116
+  m_Constraints: 80
   m_CollisionDetection: 0
+--- !u!114 &-6736013327813143968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6153016053807648056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2ec4c481a484b5abf1e81f27db09383, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PaccoPaccotini::PaccoPaccotini.EntityPhysics
+  _groundCheckDistance: 1.5
+  _groundDistance: 1
+  _snapForce: 50
+  _dampForce: 10
+  _forceMode: 0
+--- !u!136 &422709169141408394
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6153016053807648056}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}

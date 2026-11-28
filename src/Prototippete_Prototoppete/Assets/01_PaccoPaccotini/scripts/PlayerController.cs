@@ -7,6 +7,7 @@ namespace PaccoPaccotini
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] private float _playerSpeed;
+        [SerializeField] private float _rotationSpeed = 5f;
         private Rigidbody _rb;
         private Camera _camera;
         
@@ -21,8 +22,8 @@ namespace PaccoPaccotini
             _rb = GetComponent<Rigidbody>();
             _camera = Camera.main;
         }
-
-        private void Update()
+        
+        private void FixedUpdate()
         {
             if(_movementInput != Vector2.zero)
                 Move();
@@ -37,7 +38,10 @@ namespace PaccoPaccotini
             
             Vector3 dir = (right * _movementInput.x + forward * _movementInput.y).normalized;
             
-            transform.position += dir * (_playerSpeed * Time.deltaTime);
+            Vector3 targetPos = transform.position + dir * (_playerSpeed * Time.fixedDeltaTime);
+            _rb.MovePosition(targetPos);
+            
+            _rb.MoveRotation(Quaternion.LookRotation(dir));
         }
     }
 }

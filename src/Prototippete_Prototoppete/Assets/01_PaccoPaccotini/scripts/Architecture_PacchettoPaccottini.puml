@@ -3,31 +3,41 @@
 package "On Foot Logic"
 {
 
-    class PlayerData <<(S, red)>>
+    abstract class APhysicsEntity <<(M, lightblue)>>
     {
-        +float: PlayerSpeed { get; private set; }
-        +float: GroundCheckDistance { get; private set; }
-        +float: RotationSpeed { get; private set; }
-        +float: GrabRange { get; private set; }
+        #Transform: _gravityCenter
+        #RigidBody: _rb
+        
+        +void: RegisterToTrunk(CarTrunk)
+        +void: AddForce(Vector3 , Vector3)
+        
     }
+
     
     class PlayerController <<(M , lightblue)>>
     {
         -PlayerData: _playerData
         -float: _currentSpeed
         -Vector2: _movementInput
-        -Transform: _gravityCenter
         -Transform: _grabSnapPoint
-        -IGrabbable: _currentGrabbedObject
-        -RigidBody: _rb
+        -IGrabbable: _currentGrabbedObject    
         
-        +void GetPlayerMovementInput(InputAction.CallbackContext)
+        +void: GetPlayerMovementInput(InputAction.CallbackContext)
         -void: Init()
         -void: Move()
         -bool: TryGrab(out IGrabbable)
         -void: Grab(IGrabbable)
         -void: Drop()
         
+    }
+    
+    
+    class PlayerData <<(S, red)>>
+    {
+        +float: PlayerSpeed { get; private set; }
+        +float: GroundCheckDistance { get; private set; }
+        +float: RotationSpeed { get; private set; }
+        +float: GrabRange { get; private set; }
     }
     
     interface IGrabbable
@@ -44,15 +54,14 @@ package "On Foot Logic"
         +float: WeightOnPlayer { get; private set; }
         +int: MaxHealth { get; private set; }
         +float: FragilityThreshold { get; private set;}
-        +float: MaxSafeHeight {get; private set;}
+        +float: MaxSafeHeight { get; private set;}
     }
     
     
     class Box <<(M , lightblue)>>
     {
         -BoxData: _boxData
-        -int: _currentHealth
-        -RigidBody: _rb
+        -int: _currentHealth      
         
         -void: Init()
         -void: OnCollisionEnter(Collision)
@@ -62,10 +71,15 @@ package "On Foot Logic"
         -void: OnHeal()
     }
     
-    PlayerController -* PlayerData
+ 
+    
+    
+    APhysicsEntity <|-- PlayerController
+    APhysicsEntity <|-- Box
+    PlayerController --* PlayerData
     PlayerController --o IGrabbable
     
-    Box -* BoxData
+    Box --* BoxData
     Box --> IGrabbable : Implements
 
 }
@@ -89,15 +103,20 @@ package "Car Logic"
     class CarController <<(M , lightblue)>>
     {
         -CarData: _carData
+        -float: _accelerationInput
         -float: _currentAcceleration
         -Vector2: _steerDirection
         -List<Wheel>: _wheels
+        -CarTrunk: _carTrunk
         -RigidBody: _rb
+        -bool: _isOnGround
         
         
-        +void: GetPlayerSteerDirection(InputAction.CallbackContext)
+        +void: GetSteerDirectionInput(InputAction.CallbackContext)
+        +void: GetAccelerationInput(InputAction.CallbackContext)
         -void: Init()
         -void: FixedUpdate()
+        -void: Accelerate()
         -void: Brake()
         -void: Nitro()
     }
@@ -106,16 +125,32 @@ package "Car Logic"
     {
         +Transform: WheelTransform
         +float: Radius
-        +float: SuspensionDistance
-        +float: SuspensionSpring
+        +float: RestLength
+        +float: SpringTravel
+        +float: SpringStrength
+        +float: SpringDamping
         +float: Grip
         +bool: CanSteer
         +float: MaxSteerAngle
-        +void: ApplyPhysics(RigidBody)
+        -float: _minLength
+        -float: _maxLength
+        +void: ApplySpringForce(RigidBody , RayCastHit)
+        +void: ApplySteering(RigidBody , RayCastHit)
+    }
+    
+    class CarTrunk <<(M , lightblue)>>
+    {
+        -List<APhysicsEntity>: _entitiesOnTrunk
+        -float: _trunkWeight
+        +void: AddForceToEntities(Vector3 , Vector3)
+        +void: AddEntity(APhysicsEntity)
+        +void: RemoveEntity(APhysicsEntity)
+        +void: OnEntitiesChange()
     }
     
     CarController -* CarData
-    CarController --* Wheel
+    CarController --o Wheel
+    CarTrunk -o CarController
 }
 
 @enduml

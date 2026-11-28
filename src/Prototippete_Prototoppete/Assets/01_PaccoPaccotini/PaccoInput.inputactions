@@ -39,7 +39,7 @@
                 },
                 {
                     "name": "2D Vector",
-                    "id": "d209ffb2-95bb-4382-a6e2-67cdc19414d0",
+                    "id": "1324215f-e9f0-418d-815c-cdebec64dcac",
                     "path": "2DVector",
                     "interactions": "",
                     "processors": "",
@@ -50,7 +50,7 @@
                 },
                 {
                     "name": "up",
-                    "id": "26ab5030-5521-46c4-b18c-a292add86f3b",
+                    "id": "1ce5ef36-3cb8-4219-81a3-7a5e6c1335ff",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
@@ -61,7 +61,7 @@
                 },
                 {
                     "name": "down",
-                    "id": "df6d49e2-7127-4f3b-9aeb-9f2157d7f0f8",
+                    "id": "c7208f50-b7d9-4683-b6d5-c76958e65491",
                     "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
@@ -72,7 +72,7 @@
                 },
                 {
                     "name": "left",
-                    "id": "ed700c0d-bc2f-4308-840d-300666854dca",
+                    "id": "e06cdd63-7f2e-4565-9808-52922a112f1f",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
@@ -83,7 +83,7 @@
                 },
                 {
                     "name": "right",
-                    "id": "53dbcf3b-9668-4f32-b97e-362b888f4a4e",
+                    "id": "d70c8511-2552-4725-9afb-300d7eb91868",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
